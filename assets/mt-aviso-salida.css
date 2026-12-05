@@ -1,0 +1,92 @@
+/*!
+ * MT Aviso de Salida 1.0.2
+ * SPDX-FileCopyrightText: 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+.mt-salida {
+	--mt-salida-fondo: #fff;
+	--mt-salida-texto: #111;
+	--mt-salida-suave: #555;
+	--mt-salida-caja: #f3f3f3;
+	--mt-salida-borde: rgba(0, 0, 0, .12);
+	--mt-salida-rojo: #ec0008;
+	width: min(440px, calc(100vw - 32px));
+	max-width: none;
+	padding: 0;
+	border: 0;
+	border-radius: 18px;
+	background: var(--mt-salida-fondo);
+	color: var(--mt-salida-texto);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.mt-salida::backdrop {
+	background: rgba(0, 0, 0, .6);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+}
+.mt-salida[open] { animation: mt-salida-entrar .18s ease-out; }
+@keyframes mt-salida-entrar { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mt-salida[open] { animation: none; } }
+html.mt-salida-abierto { overflow: hidden; }
+
+.mt-salida__caja { padding: 28px 24px 22px; text-align: center; }
+.mt-salida__caja p { margin: 0; }
+.mt-salida__icono {
+	width: 52px; height: 52px; margin: 0 auto 14px;
+	display: flex; align-items: center; justify-content: center;
+	border-radius: 14px; background: var(--mt-salida-rojo); color: #fff;
+	font-size: 26px; font-weight: 700; line-height: 1;
+}
+.mt-salida__titulo { font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
+.mt-salida__texto { margin-top: 8px !important; font-size: .95rem; line-height: 1.45; color: var(--mt-salida-suave); }
+.mt-salida__url {
+	margin-top: 16px !important; padding: 10px 12px;
+	border: 1px solid var(--mt-salida-borde); border-radius: 10px; background: var(--mt-salida-caja);
+	font-size: .9rem; line-height: 1.4; word-break: break-all; text-align: left;
+}
+.mt-salida__url strong { font-weight: 700; }
+.mt-salida__url span { color: var(--mt-salida-suave); }
+.mt-salida__nota {
+	margin-top: 12px !important; padding: 10px 12px;
+	border-left: 4px solid #f5a623; border-radius: 8px; background: rgba(245, 166, 35, .12);
+	font-size: .88rem; line-height: 1.45; text-align: left;
+}
+.mt-salida__recordar {
+	display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+	font-size: .85rem; color: var(--mt-salida-suave); cursor: pointer;
+}
+.mt-salida__recordar input { width: 18px; height: 18px; margin: 0; accent-color: var(--mt-salida-rojo); }
+.mt-salida__botones { display: flex; flex-wrap: wrap-reverse; gap: 10px; margin-top: 18px; }
+.mt-salida__boton {
+	flex: 1 1 150px; min-height: 46px; padding: 10px 16px;
+	border-radius: 9999px; border: 1px solid var(--mt-salida-borde);
+	font: inherit; font-size: .95rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+	overflow-wrap: anywhere;
+}
+.mt-salida__boton--quedarse { background: transparent; color: var(--mt-salida-texto); }
+.mt-salida__boton--quedarse:hover { background: var(--mt-salida-caja); }
+.mt-salida__boton--seguir { background: var(--mt-salida-rojo); border-color: var(--mt-salida-rojo); color: #fff; }
+.mt-salida__boton--seguir:hover { filter: brightness(1.1); }
+.mt-salida__boton:focus-visible { outline: 3px solid var(--mt-salida-rojo); outline-offset: 2px; }
+.mt-salida__boton--seguir:focus-visible { outline-color: var(--mt-salida-texto); }
+
+/* Modo oscuro: sigue al sistema salvo que el lector lo haya desactivado (clase mt-claro). */
+@media (prefers-color-scheme: dark) {
+	html:not(.mt-claro) .mt-salida {
+		--mt-salida-fondo: #1c1c1c;
+		--mt-salida-texto: #eee;
+		--mt-salida-suave: #b5b5b5;
+		--mt-salida-caja: #262626;
+		--mt-salida-borde: rgba(255, 255, 255, .16);
+		--mt-salida-rojo: #d0000a;
+	}
+}
+html.mt-oscuro .mt-salida {
+	--mt-salida-fondo: #1c1c1c;
+	--mt-salida-texto: #eee;
+	--mt-salida-suave: #b5b5b5;
+	--mt-salida-caja: #262626;
+	--mt-salida-borde: rgba(255, 255, 255, .16);
+	--mt-salida-rojo: #d0000a;
+}
