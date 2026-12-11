@@ -1,5 +1,5 @@
 /*!
- * MT Aviso de Salida 1.0.2
+ * MT Aviso de Salida 1.0.4
  * SPDX-FileCopyrightText: 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -61,7 +61,6 @@
 		d.setAttribute( 'aria-describedby', 'mt-salida-texto' );
 		d.innerHTML =
 			'<div class="mt-salida__caja">' +
-				'<div class="mt-salida__icono" aria-hidden="true">↗</div>' +
 				'<p class="mt-salida__titulo" id="mt-salida-titulo"></p>' +
 				'<p class="mt-salida__texto" id="mt-salida-texto">Este enlace te lleva a otro sitio web. Nosotros no controlamos su contenido.</p>' +
 				'<p class="mt-salida__url"></p>' +
@@ -72,6 +71,19 @@
 					'<button type="button" class="mt-salida__boton mt-salida__boton--seguir" value="seguir"></button>' +
 				'</div>' +
 			'</div>';
+		if ( cfg.icono ) {
+			// Icono elegido en Ajustes (Biblioteca de medios). Sin icono, no se muestra ninguno.
+			var tam = parseInt( cfg.iconoTam, 10 ) || 52;
+			var icono = document.createElement( 'img' );
+			icono.className = 'mt-salida__icono';
+			icono.src = cfg.icono;
+			icono.alt = '';
+			icono.width = tam;
+			icono.height = tam;
+			icono.decoding = 'async';
+			var caja = d.querySelector( '.mt-salida__caja' );
+			caja.insertBefore( icono, caja.firstChild );
+		}
 		d.querySelector( '.mt-salida__titulo' ).textContent = 'Estás saliendo de ' + sitio;
 		d.querySelector( '.mt-salida__boton--quedarse' ).textContent = 'Quedarme aquí';
 
