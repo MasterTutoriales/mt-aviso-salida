@@ -5,6 +5,8 @@
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/supported-versions.php)
 [![Quality Gate (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-aviso-salida&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-aviso-salida)
 [![Seguridad (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-aviso-salida&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-aviso-salida)
+[![Fiabilidad (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-aviso-salida&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-aviso-salida)
+[![Mantenibilidad (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-aviso-salida&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-aviso-salida)
 [![Semgrep: análisis en cada commit](https://img.shields.io/badge/Semgrep-an%C3%A1lisis%20en%20cada%20commit-2D9C6F?logo=semgrep&logoColor=white)](https://semgrep.dev/)
 [![Último cambio](https://img.shields.io/github/last-commit/MasterTutoriales/mt-aviso-salida)](https://github.com/MasterTutoriales/mt-aviso-salida/commits/main)
 
